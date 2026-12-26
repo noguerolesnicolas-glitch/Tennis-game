@@ -68,6 +68,7 @@ dt{font-weight:600}dd{margin:0;color:#ffe3d5}
   </dl>
   <p class="solok">Mantené el botón antes de que llegue la pelota para pegar más fuerte. Mientras lo mantenés, las flechas eligen a dónde va el tiro.</p>
   <p class="solot">Cuanto antes mantenés el botón, más fuerte pegás. Con el celular acostado la cancha se ve más grande.</p>
+  <p class="ver">Versión 25</p>
 </section>
 <section id="quick" hidden>
   <h2>Partido rápido</h2>
@@ -182,7 +183,7 @@ dt{font-weight:600}dd{margin:0;color:#ffe3d5}
 #btns .l{right:calc(12px*var(--k));bottom:calc(110px*var(--k))}
 #btns button.on{background:var(--paper);color:var(--ink);border-color:var(--ball)}
 #touch.sv #btns .x{visibility:hidden}
-#rp{position:absolute;inset:0;width:100%;pointer-events:auto;background:none;border:0;border-radius:0;box-shadow:inset 0 max(7vh,40px) 0 #16060acc,inset 0 min(-7vh,-40px) 0 #16060acc;color:var(--paper);display:flex;align-items:flex-end;justify-content:center;padding:0 0 max(calc(3.5vh - 10px),11px);font:600 16px/1.2 Barlow,sans-serif}#rp[hidden]{display:none}#hud.cine #sb,#hud.cine #tools{display:none}
+#rp{position:absolute;inset:0;width:100%;pointer-events:auto;background:none;border:0;border-radius:0;box-shadow:inset 0 max(7vh,40px) 0 #16060acc,inset 0 min(-7vh,-40px) 0 #16060acc;color:var(--paper);display:flex;align-items:flex-end;justify-content:center;padding:0 0 max(calc(3.5vh - 10px),11px);font:600 16px/1.2 Barlow,sans-serif}#rp[hidden]{display:none}.ver{opacity:.8;font-size:14px}#hud.cine #sb,#hud.cine #tools{display:none}
 #hk{position:absolute;left:50%;transform:translateX(-50%);top:46%;pointer-events:auto;background:var(--ball);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:6px;min-height:46px;white-space:nowrap}
 .wx{display:flex;align-items:center;gap:6px;font-weight:500;margin-top:3px}#sb caption>.wx:first-child{margin-top:0}
 #touch.sw #area{left:auto;right:0}#touch.sw #stick{left:auto;right:var(--r)}#touch.sw #btns{right:auto;left:var(--l);transform:scaleX(-1)}#touch.sw #btns button{transform:scaleX(-1)}
@@ -211,7 +212,7 @@ dt{font-weight:600}dd{margin:0;color:#ffe3d5}
   </div>
   <button id="rp" hidden><span id="rpt">Repetición. Tocá para seguir</span></button>
 </div>
-<section id="pause" hidden><h2>Pausa</h2><button class="go" id="resume">Seguir</button><div><label for="sky2">Momento del día</label><select id="sky2" class="skysel"></select></div><div class="solot"><button class="alt" id="snd2">Sonido: todo</button></div><div class="solot"><button class="alt fs" hidden>Pantalla completa</button></div><div><label for="tbt2">Botones en pantalla</label><select id="tbt2" class="vensel tbt"></select></div><div class="solot"><label for="tsd2">Palanca y tamaño</label><select id="tsd2" class="vensel tsd"></select></div><div><label for="rep">Repeticiones</label><select id="rep" class="vensel"></select></div><button class="alt" id="verrep">Ver la repetición del último punto</button><button class="alt" id="simrest">Simular lo que queda del partido</button><button class="alt" id="quit">Volver al menú</button><dl id="keys2" class="solok"></dl></section>
+<section id="pause" hidden><h2>Pausa</h2><button class="go" id="resume">Seguir</button><div><label for="sky2">Momento del día</label><select id="sky2" class="skysel"></select></div><div class="solot"><button class="alt" id="snd2">Sonido: todo</button></div><div class="solot"><button class="alt fs" hidden>Pantalla completa</button></div><div><label for="tbt2">Botones en pantalla</label><select id="tbt2" class="vensel tbt"></select></div><div class="solot"><label for="tsd2">Palanca y tamaño</label><select id="tsd2" class="vensel tsd"></select></div><div><label for="rep">Repeticiones</label><select id="rep" class="vensel"></select></div><button class="alt" id="verrep">Ver la repetición del último punto</button><button class="alt" id="simrest">Simular lo que queda del partido</button><button class="alt" id="quit">Volver al menú</button><dl id="keys2" class="solok"></dl><p class="ver">Versión 25</p></section>
 <section id="end" hidden><h2></h2><b class="cond" style="font-size:30px"></b><div id="endT"></div><table><tbody></tbody></table><button class="go" id="again">Revancha</button><button class="alt" id="toMenu">Volver al menú</button></section>
 <div id="fail" hidden>Este navegador no tiene WebGL 2 activado, así que no puede mostrar la cancha en 3D. Probá con otro navegador o activá la aceleración por hardware.</div>
 
@@ -394,8 +395,9 @@ function setWe(){const w=!demo&&!D&&M.we;WE.x=w?Math.cos(w.a)*w.v:0;WE.z=w?Math.
 const weHud=()=>{const w=M.we;if(!w||demo||D)return'';const t=WE.rain?'Llovizna: pelota pesada':w.k==='lluvia'?'Nublado':w.k==='calor'?`${w.c} °C: la pelota vuela más`:w.k==='viento'?`${kmh_(w)} km/h`:closedR()?'Techo cerrado':'';return t?`<span class="wx">${w.k==='viento'?`<svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Dirección del viento" style="transform:rotate(${Math.round(Math.atan2(WE.x,-WE.z)*180/Math.PI)}deg)"><path d="M12 2l6 8h-4v12h-4V10H6z" fill="currentColor"/></svg>`:''}${t}</span>`:''};
 // Después de cada game: empieza o para la llovizna, y a veces se suspende un rato
 function rainTick(r){const w=M.we;if(!w?.rn||demo||D||!S.f.G)return'';const was=WE.rain,n=gamesN();if(w.rn.s&&!S.dry&&n===w.rn.f+1&&was&&r!=='match'){S.dry=true;S.sh=(S.sh||0)*.35;marks.length=0;setWe();hud();return'Se suspende por lluvia. Vuelven un rato después, más descansados'}setWe();hud();return!was&&WE.rain?'Empieza a lloviznar':was&&!WE.rain?'Paró la llovizna':''}
-let rainN=null,windN=null;function weSound(){if(!ac||!mix)return;const loop=(lo,hi,sec,cut)=>{const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=.3;s.buffer=buf(sec,(d,n,sr)=>{const z=nz(lo,hi,sr);for(let i=0;i<n;i++)d[i]=z()*2;for(let i=0;i<4000;i++)d[i]=d[i]*i/4000+(d[n-4000+i]*(1-i/4000)||0)});s.loop=true;s.loopEnd=sec-4000/ac.sampleRate;g.gain.value=0;s.connect(f).connect(g).connect(mix.dry);s.start();return g};
-  const on=loud()&&!paused;if(WE.rain&&!rainN)rainN=loop(900,3500,5,4200);const v=Math.hypot(WE.x,WE.z);if(v>1.8&&!windN)windN=loop(60,260,9,340);rainN?.gain.setTargetAtTime(on&&WE.rain?.014:0,ac.currentTime,.8);windN?.gain.setTargetAtTime(on&&v>1.8?.011*v*WE.g*WE.g:0,ac.currentTime,.9)}
+// El viento no tiene sonido propio: aturdía. Queda el ambiente de la cancha
+let rainN=null;function weSound(){if(!ac||!mix)return;const loop=(lo,hi,sec,cut)=>{const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=.3;s.buffer=buf(sec,(d,n,sr)=>{const z=nz(lo,hi,sr);for(let i=0;i<n;i++)d[i]=z()*2;for(let i=0;i<4000;i++)d[i]=d[i]*i/4000+(d[n-4000+i]*(1-i/4000)||0)});s.loop=true;s.loopEnd=sec-4000/ac.sampleRate;g.gain.value=0;s.connect(f).connect(g).connect(mix.dry);s.start();return g};
+  const on=loud()&&!paused;if(WE.rain&&!rainN)rainN=loop(900,3500,5,4200);rainN?.gain.setTargetAtTime(on&&WE.rain?.014:0,ac.currentTime,.8)}
 
 /* ================= GRABACIÓN DEL PUNTO, REPETICIÓN Y OJO DE HALCÓN ================= */
 const RF_=['x','z','vx','vz','ax','az','hip','py','aw','hy','hp','air','tw','run','sw','kh','sad'];let REC=[],EVS=[],REC0=null,recN=0,RP=null,RPQ=0,sinceRp=9,HV=null,CQ=null,cutN=0,held=false;
